@@ -1,0 +1,14 @@
+city,detid,day,interval,flow,speed,error
+Sample City,007,2024-01-01,0,0,45,0
+Sample City,007,2024-01-01,300,24,42,0
+Sample City,007,2024-01-01,600,36,40,0
+Sample City,007,2024-01-01,900,48,39,0
+Sample City,007,2024-01-01,1200,60,38,0
+Sample City,007,2024-01-01,1500,72,37,0
+Sample City,007,2024-01-01,1800,84,36,0
+Sample City,007,2024-01-01,2100,96,35,0
+Sample City,007,2024-01-01,2400,108,34,0
+Sample City,007,2024-01-01,2700,120,33,0
+Sample City,007,2024-01-01,3000,132,,flagged
+Sample City,7,2024-01-01,0,12,43,0
+Other City,007,2024-01-01,0,48,39,0

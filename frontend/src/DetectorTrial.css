@@ -1,0 +1,341 @@
+.trial-page .page-title {
+  padding-block: 32px 25px;
+}
+.trial-id,
+.trial-date {
+  color: #5b6856;
+  font-size: 12px;
+  font-weight: 700;
+}
+.trial-id {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 9px;
+  font-family: var(--mono);
+  letter-spacing: 0.045em;
+}
+.trial-id span {
+  color: #8b9982;
+}
+.trial-date {
+  display: grid;
+  gap: 6px;
+}
+.trial-date .select-wrap {
+  min-width: 155px;
+}
+.trial-date select {
+  width: 100%;
+}
+.trial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr);
+  gap: 18px;
+}
+.trial-replay {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(17px, 2vw, 30px);
+  border-radius: 11px;
+  background: #222c26;
+  color: #f3f6eb;
+}
+.replay-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.replay-heading h2 {
+  font-size: 23px;
+  font-weight: 730;
+}
+.replay-heading p,
+.trial-sidebar p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.replay-heading p {
+  color: #b5c2b7;
+}
+.trial-legend {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.trial-legend button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #acb7af;
+  background: transparent;
+  border: 1px solid #4b584f;
+  border-radius: 4px;
+  padding: 5px 7px;
+  font-size: 11px;
+}
+.trial-legend button[aria-pressed='true'] {
+  background: #313d34;
+  color: #f0f5ec;
+}
+.trial-legend button[aria-pressed='false'] i {
+  opacity: 0.35;
+}
+.trial-legend button:disabled {
+  opacity: 1;
+}
+.trial-legend i {
+  width: 12px;
+  height: 3px;
+  border-radius: 1px;
+}
+.trial-chart {
+  margin-block: 18px 8px;
+}
+.trial-chart svg {
+  display: block;
+  width: 100%;
+  height: 225px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.trial-chart text {
+  font: 10px var(--mono);
+  fill: #b8c4bc;
+}
+.hour-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c4cec6;
+  font-size: 11px;
+}
+.hour-picker input {
+  flex: 1;
+  min-width: 40px;
+  accent-color: #c6f461;
+  cursor: pointer;
+}
+.hour-picker output {
+  font: 600 12px var(--mono);
+  color: #e6eccd;
+}
+.trial-readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  border-top: 1px solid #475349;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.trial-readout div {
+  display: grid;
+  gap: 4px;
+}
+.trial-readout span {
+  color: #bdc8bd;
+  font-size: 11px;
+}
+.trial-readout strong {
+  font-size: clamp(22px, 2.35vw, 34px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+}
+.trial-readout small {
+  font: 11px var(--mono);
+  color: #becabd;
+  white-space: nowrap;
+}
+.trial-sidebar {
+  display: grid;
+  gap: 14px;
+}
+.trial-accuracy,
+.trial-coverage {
+  padding: 19px 21px;
+}
+.trial-sidebar p {
+  color: var(--muted);
+}
+.accuracy-row {
+  margin-top: 15px;
+}
+.accuracy-row > div:first-child,
+.trial-coverage dl > div,
+.trial-delta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.accuracy-row > div:first-child {
+  font-size: 12px;
+  font-weight: 600;
+}
+.accuracy-row strong {
+  font: 700 17px var(--mono);
+}
+.accuracy-row small {
+  font: 10px var(--mono);
+  color: var(--muted);
+}
+.error-track {
+  height: 5px;
+  margin-top: 6px;
+  background: #edf0e9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.error-track i {
+  display: block;
+  height: 100%;
+}
+.trial-delta {
+  justify-content: flex-start;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 17px;
+}
+.trial-delta strong {
+  color: #4f692b;
+  font-size: 23px;
+  letter-spacing: -0.055em;
+}
+.trial-delta span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.split-bar {
+  display: flex;
+  gap: 2px;
+  height: 7px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-block: 12px;
+}
+.trial-coverage .train {
+  background: #8da075;
+}
+.trial-coverage .validation {
+  background: #e8bd6c;
+}
+.trial-coverage .test {
+  background: #a9b5b9;
+}
+.trial-coverage dl > div {
+  font-size: 12px;
+  line-height: 1.85;
+}
+.trial-coverage dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.trial-coverage dt i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+.trial-coverage dd {
+  font: 13px var(--mono);
+}
+.trial-table {
+  overflow: hidden;
+  margin-top: 18px;
+}
+.trial-table summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 720;
+  list-style: none;
+}
+.trial-table summary::-webkit-details-marker {
+  display: none;
+}
+.trial-table summary span {
+  font-size: 12px;
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 500;
+}
+.trial-table[open] summary svg {
+  transform: rotate(180deg);
+}
+.trial-scroll {
+  overflow: auto;
+}
+.trial-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: nowrap;
+  font: 12px var(--mono);
+}
+.trial-table thead th {
+  font:
+    650 11px Manrope,
+    sans-serif;
+  background: #f3f5ef;
+}
+.trial-table td,
+.trial-table th {
+  padding: 9px 16px;
+  border-top: 1px solid #e5e9df;
+}
+.trial-table th:first-child {
+  text-align: left;
+}
+@media (max-width: 900px) {
+  .trial-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trial-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trial-readout {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 680px) {
+  .masthead nav a {
+    gap: 4px;
+  }
+  .trial-page .page-title {
+    padding-block: 21px 15px;
+  }
+  .trial-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .trial-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .trial-readout strong {
+    font-size: 23px;
+  }
+  .trial-readout small {
+    display: block;
+    margin-top: 2px;
+  }
+  .trial-table summary {
+    padding-inline: 13px;
+    font-size: 13px;
+  }
+  .trial-table summary span {
+    font-size: 10px;
+  }
+}
+@media (max-width: 430px) {
+  .masthead nav a svg {
+    display: none;
+  }
+}

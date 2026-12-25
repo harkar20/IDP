@@ -1,0 +1,698 @@
+{
+  "trial": "utd19_torino_2499_trial01",
+  "report": {
+    "city": "torino",
+    "detector": "2499",
+    "selectedRows": 6044,
+    "sourceSha256": "35572c6f21b03b9653e6a93aea00fe711c70472e7ea60e8477c4be99bc243fd2",
+    "cleanWindows": 6044,
+    "queryEngine": "duckdb",
+    "queryVersion": "2.0.1",
+    "version": "1.9.0",
+    "features": [
+      "flow_0",
+      "flow_5",
+      "flow_10",
+      "flow_15",
+      "minute",
+      "weekday"
+    ],
+    "horizonMinutes": 30,
+    "intervalSeconds": 300,
+    "target": "speed_kmh",
+    "status": "research_only",
+    "eligibleRows": 6022,
+    "partitionRows": {
+      "train": 4022,
+      "validation": 846,
+      "test": 1142
+    },
+    "firstForecast": "2016-09-26 00:20:00",
+    "lastForecast": "2016-10-16 23:30:00",
+    "usableDateCount": 21,
+    "validationFrom": "2016-10-10 00:00:00",
+    "testFrom": "2016-10-13 00:00:00",
+    "scores": {
+      "validation": {
+        "maeKmh": 3.454986056074555,
+        "historicalMaeKmh": 3.9314420803782504
+      }
+    }
+  },
+  "days": {
+    "2016-10-10": [
+      {
+        "hour": 0,
+        "count": 12,
+        "measured": 27.5,
+        "forecast": 28.934,
+        "baseline": 29.792,
+        "flow": 138.0,
+        "mae": 3.558
+      },
+      {
+        "hour": 1,
+        "count": 12,
+        "measured": 27.833,
+        "forecast": 28.276,
+        "baseline": 30.542,
+        "flow": 113.0,
+        "mae": 3.017
+      },
+      {
+        "hour": 2,
+        "count": 12,
+        "measured": 26.917,
+        "forecast": 28.392,
+        "baseline": 28.292,
+        "flow": 73.0,
+        "mae": 5.732
+      },
+      {
+        "hour": 3,
+        "count": 12,
+        "measured": 31.167,
+        "forecast": 27.86,
+        "baseline": 26.333,
+        "flow": 52.0,
+        "mae": 5.132
+      },
+      {
+        "hour": 4,
+        "count": 12,
+        "measured": 28.75,
+        "forecast": 29.104,
+        "baseline": 28.583,
+        "flow": 53.0,
+        "mae": 5.64
+      },
+      {
+        "hour": 5,
+        "count": 12,
+        "measured": 31.333,
+        "forecast": 28.986,
+        "baseline": 29.042,
+        "flow": 257.0,
+        "mae": 2.899
+      },
+      {
+        "hour": 6,
+        "count": 12,
+        "measured": 29.5,
+        "forecast": 29.39,
+        "baseline": 28.125,
+        "flow": 379.0,
+        "mae": 2.841
+      },
+      {
+        "hour": 7,
+        "count": 12,
+        "measured": 31.333,
+        "forecast": 29.713,
+        "baseline": 29.333,
+        "flow": 1087.0,
+        "mae": 2.125
+      },
+      {
+        "hour": 8,
+        "count": 12,
+        "measured": 29.0,
+        "forecast": 28.802,
+        "baseline": 28.542,
+        "flow": 1643.0,
+        "mae": 1.258
+      },
+      {
+        "hour": 9,
+        "count": 12,
+        "measured": 28.0,
+        "forecast": 27.239,
+        "baseline": 27.333,
+        "flow": 1004.0,
+        "mae": 2.46
+      },
+      {
+        "hour": 10,
+        "count": 12,
+        "measured": 27.333,
+        "forecast": 27.349,
+        "baseline": 28.083,
+        "flow": 825.0,
+        "mae": 1.861
+      },
+      {
+        "hour": 11,
+        "count": 12,
+        "measured": 28.917,
+        "forecast": 28.195,
+        "baseline": 28.125,
+        "flow": 834.0,
+        "mae": 2.536
+      },
+      {
+        "hour": 12,
+        "count": 12,
+        "measured": 30.75,
+        "forecast": 30.62,
+        "baseline": 31.542,
+        "flow": 752.0,
+        "mae": 2.806
+      },
+      {
+        "hour": 13,
+        "count": 12,
+        "measured": 31.083,
+        "forecast": 29.735,
+        "baseline": 29.125,
+        "flow": 829.0,
+        "mae": 3.699
+      },
+      {
+        "hour": 14,
+        "count": 11,
+        "measured": 30.636,
+        "forecast": 28.34,
+        "baseline": 28.864,
+        "flow": 1021.091,
+        "mae": 2.948
+      },
+      {
+        "hour": 15,
+        "count": 8,
+        "measured": 28.625,
+        "forecast": 27.674,
+        "baseline": 26.875,
+        "flow": 979.5,
+        "mae": 1.556
+      },
+      {
+        "hour": 16,
+        "count": 12,
+        "measured": 29.167,
+        "forecast": 27.988,
+        "baseline": 27.833,
+        "flow": 991.0,
+        "mae": 2.377
+      },
+      {
+        "hour": 17,
+        "count": 12,
+        "measured": 30.417,
+        "forecast": 28.345,
+        "baseline": 28.0,
+        "flow": 1051.0,
+        "mae": 2.927
+      },
+      {
+        "hour": 18,
+        "count": 12,
+        "measured": 30.417,
+        "forecast": 31.306,
+        "baseline": 30.958,
+        "flow": 1043.0,
+        "mae": 1.975
+      },
+      {
+        "hour": 19,
+        "count": 12,
+        "measured": 33.333,
+        "forecast": 31.026,
+        "baseline": 31.333,
+        "flow": 692.0,
+        "mae": 2.899
+      },
+      {
+        "hour": 20,
+        "count": 12,
+        "measured": 31.75,
+        "forecast": 29.895,
+        "baseline": 30.292,
+        "flow": 454.0,
+        "mae": 4.392
+      },
+      {
+        "hour": 21,
+        "count": 12,
+        "measured": 29.083,
+        "forecast": 28.925,
+        "baseline": 29.375,
+        "flow": 314.0,
+        "mae": 1.789
+      },
+      {
+        "hour": 22,
+        "count": 12,
+        "measured": 32.333,
+        "forecast": 28.757,
+        "baseline": 28.25,
+        "flow": 278.0,
+        "mae": 4.577
+      },
+      {
+        "hour": 23,
+        "count": 12,
+        "measured": 30.417,
+        "forecast": 29.258,
+        "baseline": 30.458,
+        "flow": 227.0,
+        "mae": 3.576
+      }
+    ],
+    "2016-10-11": [
+      {
+        "hour": 0,
+        "count": 12,
+        "measured": 28.667,
+        "forecast": 28.461,
+        "baseline": 28.042,
+        "flow": 149.0,
+        "mae": 4.679
+      },
+      {
+        "hour": 1,
+        "count": 12,
+        "measured": 28.333,
+        "forecast": 28.205,
+        "baseline": 26.292,
+        "flow": 78.0,
+        "mae": 4.794
+      },
+      {
+        "hour": 2,
+        "count": 12,
+        "measured": 27.667,
+        "forecast": 27.971,
+        "baseline": 28.292,
+        "flow": 57.0,
+        "mae": 8.007
+      },
+      {
+        "hour": 3,
+        "count": 12,
+        "measured": 24.167,
+        "forecast": 27.319,
+        "baseline": 26.083,
+        "flow": 39.0,
+        "mae": 7.822
+      },
+      {
+        "hour": 4,
+        "count": 12,
+        "measured": 28.583,
+        "forecast": 28.5,
+        "baseline": 30.125,
+        "flow": 49.0,
+        "mae": 3.977
+      },
+      {
+        "hour": 5,
+        "count": 12,
+        "measured": 28.583,
+        "forecast": 28.878,
+        "baseline": 28.833,
+        "flow": 220.0,
+        "mae": 3.058
+      },
+      {
+        "hour": 6,
+        "count": 12,
+        "measured": 28.417,
+        "forecast": 29.23,
+        "baseline": 29.417,
+        "flow": 383.0,
+        "mae": 1.989
+      },
+      {
+        "hour": 7,
+        "count": 12,
+        "measured": 28.75,
+        "forecast": 29.543,
+        "baseline": 29.458,
+        "flow": 1033.0,
+        "mae": 1.975
+      },
+      {
+        "hour": 8,
+        "count": 12,
+        "measured": 26.5,
+        "forecast": 28.802,
+        "baseline": 27.833,
+        "flow": 1624.0,
+        "mae": 2.389
+      },
+      {
+        "hour": 9,
+        "count": 12,
+        "measured": 26.0,
+        "forecast": 27.792,
+        "baseline": 27.083,
+        "flow": 1197.0,
+        "mae": 1.84
+      },
+      {
+        "hour": 10,
+        "count": 12,
+        "measured": 25.75,
+        "forecast": 26.937,
+        "baseline": 27.583,
+        "flow": 744.0,
+        "mae": 2.221
+      },
+      {
+        "hour": 11,
+        "count": 12,
+        "measured": 28.417,
+        "forecast": 28.123,
+        "baseline": 28.542,
+        "flow": 813.0,
+        "mae": 2.069
+      },
+      {
+        "hour": 12,
+        "count": 12,
+        "measured": 28.0,
+        "forecast": 30.404,
+        "baseline": 30.542,
+        "flow": 796.0,
+        "mae": 4.242
+      },
+      {
+        "hour": 13,
+        "count": 12,
+        "measured": 31.083,
+        "forecast": 29.815,
+        "baseline": 30.458,
+        "flow": 716.0,
+        "mae": 3.009
+      },
+      {
+        "hour": 14,
+        "count": 12,
+        "measured": 28.833,
+        "forecast": 28.439,
+        "baseline": 29.0,
+        "flow": 890.0,
+        "mae": 2.374
+      },
+      {
+        "hour": 15,
+        "count": 12,
+        "measured": 28.5,
+        "forecast": 28.136,
+        "baseline": 28.667,
+        "flow": 880.0,
+        "mae": 1.715
+      },
+      {
+        "hour": 16,
+        "count": 12,
+        "measured": 26.75,
+        "forecast": 28.205,
+        "baseline": 27.375,
+        "flow": 1074.0,
+        "mae": 2.255
+      },
+      {
+        "hour": 17,
+        "count": 12,
+        "measured": 28.583,
+        "forecast": 28.446,
+        "baseline": 28.667,
+        "flow": 1054.0,
+        "mae": 2.116
+      },
+      {
+        "hour": 18,
+        "count": 12,
+        "measured": 30.417,
+        "forecast": 30.757,
+        "baseline": 31.0,
+        "flow": 1056.0,
+        "mae": 3.089
+      },
+      {
+        "hour": 19,
+        "count": 12,
+        "measured": 30.75,
+        "forecast": 31.388,
+        "baseline": 31.417,
+        "flow": 746.0,
+        "mae": 3.523
+      },
+      {
+        "hour": 20,
+        "count": 12,
+        "measured": 31.667,
+        "forecast": 30.159,
+        "baseline": 30.917,
+        "flow": 469.0,
+        "mae": 2.09
+      },
+      {
+        "hour": 21,
+        "count": 8,
+        "measured": 29.125,
+        "forecast": 29.036,
+        "baseline": 28.25,
+        "flow": 289.5,
+        "mae": 2.618
+      },
+      {
+        "hour": 22,
+        "count": 9,
+        "measured": 27.889,
+        "forecast": 28.305,
+        "baseline": 30.0,
+        "flow": 336.0,
+        "mae": 4.006
+      },
+      {
+        "hour": 23,
+        "count": 12,
+        "measured": 27.167,
+        "forecast": 28.534,
+        "baseline": 26.542,
+        "flow": 238.0,
+        "mae": 5.469
+      }
+    ],
+    "2016-10-12": [
+      {
+        "hour": 0,
+        "count": 12,
+        "measured": 24.667,
+        "forecast": 27.889,
+        "baseline": 28.917,
+        "flow": 187.0,
+        "mae": 5.08
+      },
+      {
+        "hour": 1,
+        "count": 12,
+        "measured": 31.417,
+        "forecast": 28.219,
+        "baseline": 26.458,
+        "flow": 93.0,
+        "mae": 6.244
+      },
+      {
+        "hour": 2,
+        "count": 12,
+        "measured": 26.917,
+        "forecast": 28.313,
+        "baseline": 25.833,
+        "flow": 70.0,
+        "mae": 8.55
+      },
+      {
+        "hour": 3,
+        "count": 12,
+        "measured": 27.333,
+        "forecast": 27.291,
+        "baseline": 29.0,
+        "flow": 40.0,
+        "mae": 10.265
+      },
+      {
+        "hour": 4,
+        "count": 12,
+        "measured": 31.333,
+        "forecast": 30.122,
+        "baseline": 30.583,
+        "flow": 56.0,
+        "mae": 6.577
+      },
+      {
+        "hour": 5,
+        "count": 12,
+        "measured": 29.5,
+        "forecast": 28.747,
+        "baseline": 29.458,
+        "flow": 220.0,
+        "mae": 2.563
+      },
+      {
+        "hour": 6,
+        "count": 12,
+        "measured": 30.333,
+        "forecast": 29.488,
+        "baseline": 29.375,
+        "flow": 356.0,
+        "mae": 2.622
+      },
+      {
+        "hour": 7,
+        "count": 12,
+        "measured": 26.917,
+        "forecast": 29.664,
+        "baseline": 29.5,
+        "flow": 1069.0,
+        "mae": 3.197
+      },
+      {
+        "hour": 8,
+        "count": 12,
+        "measured": 25.083,
+        "forecast": 28.959,
+        "baseline": 28.667,
+        "flow": 1428.0,
+        "mae": 4.378
+      },
+      {
+        "hour": 9,
+        "count": 12,
+        "measured": 29.5,
+        "forecast": 27.536,
+        "baseline": 26.917,
+        "flow": 994.0,
+        "mae": 2.762
+      },
+      {
+        "hour": 10,
+        "count": 12,
+        "measured": 27.75,
+        "forecast": 26.821,
+        "baseline": 26.042,
+        "flow": 725.0,
+        "mae": 3.277
+      },
+      {
+        "hour": 11,
+        "count": 12,
+        "measured": 28.0,
+        "forecast": 27.574,
+        "baseline": 28.792,
+        "flow": 766.0,
+        "mae": 3.078
+      },
+      {
+        "hour": 12,
+        "count": 12,
+        "measured": 28.583,
+        "forecast": 29.735,
+        "baseline": 29.333,
+        "flow": 789.0,
+        "mae": 3.255
+      },
+      {
+        "hour": 13,
+        "count": 12,
+        "measured": 30.167,
+        "forecast": 29.382,
+        "baseline": 28.917,
+        "flow": 823.0,
+        "mae": 3.302
+      },
+      {
+        "hour": 14,
+        "count": 12,
+        "measured": 28.25,
+        "forecast": 28.324,
+        "baseline": 28.083,
+        "flow": 862.0,
+        "mae": 2.558
+      },
+      {
+        "hour": 15,
+        "count": 12,
+        "measured": 27.917,
+        "forecast": 27.712,
+        "baseline": 27.375,
+        "flow": 797.0,
+        "mae": 2.291
+      },
+      {
+        "hour": 16,
+        "count": 12,
+        "measured": 29.75,
+        "forecast": 28.064,
+        "baseline": 27.792,
+        "flow": 993.0,
+        "mae": 2.618
+      },
+      {
+        "hour": 17,
+        "count": 12,
+        "measured": 29.167,
+        "forecast": 28.296,
+        "baseline": 29.083,
+        "flow": 1129.0,
+        "mae": 3.38
+      },
+      {
+        "hour": 18,
+        "count": 12,
+        "measured": 31.333,
+        "forecast": 30.174,
+        "baseline": 30.083,
+        "flow": 1012.0,
+        "mae": 1.74
+      },
+      {
+        "hour": 19,
+        "count": 12,
+        "measured": 32.417,
+        "forecast": 31.582,
+        "baseline": 30.625,
+        "flow": 802.0,
+        "mae": 2.062
+      },
+      {
+        "hour": 20,
+        "count": 12,
+        "measured": 32.0,
+        "forecast": 30.389,
+        "baseline": 30.625,
+        "flow": 486.0,
+        "mae": 2.336
+      },
+      {
+        "hour": 21,
+        "count": 12,
+        "measured": 29.583,
+        "forecast": 29.184,
+        "baseline": 29.208,
+        "flow": 378.0,
+        "mae": 2.178
+      },
+      {
+        "hour": 22,
+        "count": 12,
+        "measured": 29.25,
+        "forecast": 28.557,
+        "baseline": 27.958,
+        "flow": 344.0,
+        "mae": 3.553
+      },
+      {
+        "hour": 23,
+        "count": 6,
+        "measured": 28.5,
+        "forecast": 28.587,
+        "baseline": 28.25,
+        "flow": 262.0,
+        "mae": 4.884
+      }
+    ]
+  }
+}

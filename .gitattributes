@@ -1,0 +1,5 @@
+* text=auto
+*.pkl binary
+*.joblib binary
+*.woff2 binary
+*.webp binary

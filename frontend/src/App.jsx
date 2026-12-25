@@ -1,122 +1,139 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import RoadReading from './RoadReading.jsx'
+import DetectorTrial from './DetectorTrial.jsx'
+import { BrandMark, Icon } from './Icons.jsx'
 import './App.css'
-import 'leaflet/dist/leaflet.css'
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
 
-function App() {
-  const [area, setArea] = useState('')
-  const [road, setRoad] = useState('')
-  const [weather, setWeather] = useState('')
-  const [incidents, setIncidents] = useState(0)
-  const [prediction, setPrediction] = useState(null)
+const tabs = [
+  { key: 'trial', label: 'Detector trial', icon: 'pulse' },
+  { key: 'roads', label: 'Road readings', icon: 'road' },
+]
 
-  const roadsByArea = {
-    "Indiranagar": ["100 Feet Road", "CMH Road"],
-    "Koramangala": ["Sony World Junction", "Sarjapur Road"],
-    "Whitefield": ["Marathahalli Bridge", "ITPL Main Road"],
-    "M.G. Road": ["Trinity Circle", "Anil Kumble Circle"],
-    "Hebbal": ["Ballari Road", "Hebbal Flyover"],
-    "Jayanagar": ["Jayanagar 4th Block", "South End Circle"],
-    "Yeshwanthpur": ["Yeshwanthpur Circle", "Tumkur Road"],
-    "Electronic City": ["Silk Board Junction", "Hosur Road"]
-  }
+function currentPage() {
+  const hash = window.location.hash.slice(1)
+  if (hash === 'observations') return 'roads'
+  return tabs.some((tab) => tab.key === hash) ? hash : 'trial'
+}
 
-  const areas = Object.keys(roadsByArea)
-
-  const getPrediction = async () => {
-    const response = await fetch('http://127.0.0.1:8000/predict-congestion', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        area: area,
-        road: road,
-        weather: weather,
-        incidents: incidents
-      })
-    })
-    const data = await response.json()
-    setPrediction(data.predicted_congestion_level)
-  }
-
-  const getResultStyle = (level) => {
-    if (level >= 80) return { backgroundColor: '#fee2e2', color: '#b91c1c' }  // red - high congestion
-    if (level >= 50) return { backgroundColor: '#fef9c3', color: '#a16207' }  // yellow - medium
-    return { backgroundColor: '#dcfce7', color: '#15803d' }  // green - low congestion
-  }
-
+function Header({ page }) {
   return (
-    <>
-      <div className="app-container">
-        <h1>STIP — Traffic Prediction</h1>
-
-        <div className="form-group">
-          <label>Area</label>
-          <select value={area} onChange={(e) => { setArea(e.target.value); setRoad('') }}>
-            <option value="">-- Select Area --</option>
-            {areas.map((a) => (
-              <option key={a} value={a}>{a}</option>
-            ))}
-          </select>
+    <header className="topbar">
+      <div className="shell masthead">
+        <a className="brand" href="#trial" aria-label="STIP detector trial">
+          <BrandMark />
+          <span>
+            <strong>STIP</strong>
+            <small>Traffic intelligence</small>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          {tabs.map((tab) => (
+            <a key={tab.key} href={'#' + tab.key} aria-current={page === tab.key ? 'page' : undefined}>
+              <Icon name={tab.icon} size={16} />
+              {tab.label}
+            </a>
+          ))}
+        </nav>
+        <div className="region">
+          <span className="region-icon">
+            <Icon name="pin" size={16} />
+          </span>
+          Torino
+          <span className="region-code">IT</span>
         </div>
-
-        <div className="form-group">
-          <label>Road</label>
-          <select value={road} onChange={(e) => setRoad(e.target.value)} disabled={!area}>
-            <option value="">-- Select Road --</option>
-            {area && roadsByArea[area].map((r) => (
-              <option key={r} value={r}>{r}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="form-group">
-          <label>Weather</label>
-          <select value={weather} onChange={(e) => setWeather(e.target.value)}>
-            <option value="">-- Select Weather --</option>
-            <option value="Clear">Clear</option>
-            <option value="Overcast">Overcast</option>
-            <option value="Fog">Fog</option>
-            <option value="Rain">Rain</option>
-            <option value="Windy">Windy</option>
-          </select>
-        </div>
-
-        <div className="form-group">
-          <label>Incident Reports</label>
-          <input 
-            type="number" 
-            min="0" 
-            value={incidents} 
-            onChange={(e) => setIncidents(Number(e.target.value))} 
-          />
-        </div>
-
-        <button onClick={getPrediction} disabled={!area || !road || !weather}>
-          Get Prediction
-        </button>
-
-        {prediction !== null && (
-          <div className="result" style={getResultStyle(prediction)}>
-            Predicted Congestion Level: <strong>{prediction}</strong>
-          </div>
-        )}
       </div>
-
-      <div style={{ maxWidth: '900px', margin: '30px auto' }}>
-        <h2 style={{ textAlign: 'center' }}>Live Traffic Map</h2>
-        <MapContainer 
-          center={[12.9716, 77.5946]} 
-          zoom={12} 
-          style={{ height: '500px', width: '100%', borderRadius: '12px' }}
-        >
-          <TileLayer
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution='&copy; OpenStreetMap contributors'
-          />
-        </MapContainer>
-      </div>
-    </>
+    </header>
   )
 }
 
-export default App
+function RoadReadingsPage() {
+  const [input, setInput] = useState('')
+  const [road, setRoad] = useState('')
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    setRoad(input.trim())
+  }
+
+  return (
+    <main className="shell">
+      <div className="page-title">
+        <div>
+          <h1>Road readings</h1>
+          <p>Inspect the latest recorded five-minute sensor window for a road ID.</p>
+        </div>
+      </div>
+      <section className="panel directory">
+        <form className="directory-head" onSubmit={handleSubmit}>
+          <div className="panel-title">
+            <Icon name="road" />
+            <h2>Lookup road</h2>
+          </div>
+          <div className="directory-tools">
+            <label className="search-control">
+              <Icon name="search" size={15} />
+              <input
+                aria-label="Road ID"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Enter road ID (e.g. Sample Road)"
+              />
+            </label>
+            <button type="submit" className="primary">
+              Look up
+            </button>
+          </div>
+        </form>
+      </section>
+      <div style={{ marginTop: 20 }}>
+        <RoadReading key={road} road={road} />
+      </div>
+    </main>
+  )
+}
+
+export default function App() {
+  const [page, setPage] = useState(currentPage)
+
+  useEffect(() => {
+    function navigate() {
+      setPage(currentPage())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [])
+
+  useEffect(() => {
+    document.title = (tabs.find((t) => t.key === page)?.label ?? 'Detector trial') + ' · STIP Traffic Intelligence'
+  }, [page])
+
+  return (
+    <>
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('main-content')?.focus()
+        }}
+      >
+        Skip to content
+      </a>
+      <Header page={page} />
+      <div id="main-content" tabIndex="-1">
+        {page === 'roads' ? <RoadReadingsPage /> : <DetectorTrial />}
+      </div>
+      <footer className="site-footer shell">
+        <span>
+          STIP <b>/</b> Torino local time
+        </span>
+        <span>
+          <a href="https://utd19.ethz.ch/" target="_blank" rel="noreferrer">
+            UTD19 · ETH Zürich
+          </a>
+        </span>
+      </footer>
+    </>
+  )
+}

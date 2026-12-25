@@ -1,7 +1,74 @@
-* {
-  box-sizing: border-box;
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
 }
-
-body {
-  margin: 0;
+@layer base {
+  :root {
+    font-family: Manrope, 'Segoe UI', sans-serif;
+    color: #252a26;
+    background: #f5f6f2;
+    font-synthesis: none;
+    --ink: #252a26;
+    --muted: #626a62;
+    --border: #dce0d6;
+    --lime: #c6f461;
+    --mono: Consolas, 'Courier New', monospace;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  dl,
+  dd,
+  fieldset {
+    margin: 0;
+  }
+  body {
+    min-width: 300px;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button {
+    color: inherit;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  a {
+    color: inherit;
+  }
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid #739b33;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #d6efaa;
+    color: #1c211a;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.18;
+  }
 }

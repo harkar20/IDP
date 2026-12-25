@@ -13,7 +13,8 @@ node_modules/
 build/
 dist/
 .env
-.env.local
+.env.*
+!.env.example
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -21,12 +22,19 @@ yarn-error.log*
 # === Data files (keep raw datasets out of git — too large / not code) ===
 *.csv
 *.xlsx
-!ml/sample_data/*.csv    
-# ^ exception: allow a small sample CSV for reference if you want one tracked
+!ml/sample_data/synthetic_traffic.csv
+utd19*.zip
+utd19*.gz
+*.parquet
+ml/runs/
+.firebase/
 
 # === Secrets / Config ===
 .env
 *.pem
+*.key
+*firebase-adminsdk*.json
+service-account*.json
 config/secrets.json
 
 # === OS / Editor junk ===

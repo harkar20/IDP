@@ -1,8 +1,14 @@
-from fastapi import FastAPI
+from typing import Annotated
+
+from fastapi import FastAPI, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-import joblib
-import pandas as pd
+from fastapi.responses import JSONResponse
+from google.api_core.exceptions import GoogleAPICallError
+
+if __package__:
+    from . import traffic_store
+else:  # Existing "uvicorn main:app" command inside backend/
+    import traffic_store
 
 app = FastAPI()
 
@@ -14,32 +20,35 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Load the saved model and encoders once, when the server starts
-model = joblib.load("../ml/congestion_model.pkl")
-encoders = joblib.load("../ml/encoders.pkl")
 
 @app.get("/")
 def home():
     return {"message": "STIP backend is running!"}
 
-# This defines what an "order" must look like
-class CongestionRequest(BaseModel):
-    area: str
-    road: str
-    weather: str
-    incidents: int
 
-@app.post("/predict-congestion")
-def predict_congestion(request: CongestionRequest):
-    # Convert text inputs into the same numbers the model was trained on
-    area_encoded = encoders['Area Name'].transform([request.area])[0]
-    road_encoded = encoders['Road/Intersection Name'].transform([request.road])[0]
-    weather_encoded = encoders['Weather Conditions'].transform([request.weather])[0]
+@app.exception_handler(traffic_store.EmulatorConfigurationError)
+async def emulator_unconfigured(request, exc):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
 
-    # Build the input in the exact same column order as training
-    input_data = pd.DataFrame([[area_encoded, road_encoded, weather_encoded, request.incidents]],
-                               columns=['Area Name', 'Road/Intersection Name', 'Weather Conditions', 'Incident Reports'])
 
-    prediction = model.predict(input_data)[0]
+@app.exception_handler(GoogleAPICallError)
+async def firestore_unavailable(request, exc):
+    return JSONResponse(status_code=503, content={"detail": "Cannot access the local Firestore emulator."})
 
-    return {"predicted_congestion_level": round(float(prediction), 2)}
+
+@app.exception_handler(traffic_store.ConflictingReading)
+async def reading_conflict(request, exc):
+    return JSONResponse(status_code=409, content={"detail": str(exc)})
+
+
+@app.post("/traffic/readings", status_code=201, responses={200: {"description": "Identical retry"}})
+def submit_reading(reading: traffic_store.Reading, response: Response):
+    created = traffic_store.save_window(traffic_store.local_client(), reading)
+    response.status_code = 201 if created else 200
+    return {"created": created}
+
+
+@app.get("/roads/{road}/readings")
+def road_history(road: traffic_store.Identifier, limit: Annotated[int, Query(ge=1, le=288)] = 12):
+    """Most recent completed windows on this road, newest first."""
+    return traffic_store.read_latest(traffic_store.local_client(), road, limit)
