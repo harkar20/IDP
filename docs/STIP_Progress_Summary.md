@@ -1,98 +1,85 @@
-# STIP Project — Progress Summary (For Team)
+# STIP Project — Progress Summary
 
-> Historical progress notes. The [project README](../README.md) describes the current dashboard, services and training workflow.
-
-This document explains everything done so far, in the order it happened, so everyone understands the current state and the reasoning behind each decision — not just the final result.
+> Current architecture, setup instructions, and UTD19 workflows are maintained in the [project README](../README.md).
 
 ---
 
-## 1. Project Recap
+## 1. Project Overview
 
-**STIP (Smart Traffic Intelligence Platform)** predicts short-term road congestion using ML + historical data, and helps route emergency vehicles around traffic. It's supplemented by low-cost ESP32 IoT sensors for real, first-party data.
+**STIP (Smart Traffic Intelligence Platform)** is a traffic forecasting and road-observation platform built with:
 
-Three modules: **User Module**, **Emergency Module**, **Admin Dashboard** — all planned to sit on top of one shared ML prediction engine.
-
----
-
-## 2. Dataset Research & Validation
-
-Before writing any code, we validated whether usable traffic data actually exists for our target cities.
-
-- **Checked Chennai/Vellore first** — found only scattered government infrastructure data (road inventories, bus routes), nothing with timestamped congestion levels. Not usable for prediction.
-- **UTD19 detector coverage** is checked locally with DuckDB. The Torino trial used five-minute readings from detector `2499` across 21 usable dates.
+- **Frontend:** React + Vite
+- **Backend:** Python + FastAPI
+- **Data processing:** DuckDB
+- **Application database:** Firebase Firestore (local emulator)
+- **Machine learning:** scikit-learn (`RandomForestRegressor`)
+- **Historical dataset:** UTD19 (ETH Zürich)
+- **Current experiment:** Torino detector `2499`
 
 ---
 
-## 3. Offline speed forecasting
+## 2. Historical Dataset & Offline Speed Forecasting (`ml/`)
 
-The UTD19 candidate predicts average speed in km/h 30 minutes ahead from recent flow, time of day and weekday. The trial compared validation error against typical speeds from the training period and reserved the final dates for testing. See the [UTD19 training instructions](../README.md#prepare-utd19-locally-with-duckdb).
+- UTD19 detector coverage is profiled locally using DuckDB (`ml/traffic_queries.py`), which streams CSV or Parquet files without loading the full dataset into memory.
+- The current trial (`utd19_torino_2499_trial01`) uses five-minute observations from Torino detector `2499` across 21 usable dates (26 September–16 October 2016).
+- `ml/train_speed.py` trains a `RandomForestRegressor` (`n_estimators=100`, `min_samples_leaf=5`, `random_state=42`) using six features (`flow_0`, `flow_5`, `flow_10`, `flow_15`, `minute`, `weekday`) to predict `speed_kmh_30m` 30 minutes ahead.
+- Chronological split: 4,022 training rows, 846 validation rows (10–12 October 2016), and 1,142 held-out test rows (from 13 October 2016).
+- Validation MAE: **3.455 km/h** vs **3.931 km/h** for the weekday-and-time median baseline.
+- `ml/export_dashboard.py` verifies source hashes and error metrics before writing hourly validation aggregates to `frontend/src/data/torino-validation.json`.
+- **Current status:** `research_only` (offline training and validation; not served live by FastAPI).
 
 ---
 
-## 4. GitHub Repository Setup
+## 3. Backend & Application Database (`backend/`, `firebase.json`)
 
-Repo: **IDP** (public). All team members added as collaborators.
+- `backend/main.py` exposes:
+  - `GET /` — health check.
+  - `POST /traffic/readings` — validates completed five-minute UTC windows and writes immutable observation documents to Firestore (`201` created, `200` idempotent retry, `409` conflict).
+  - `GET /roads/{road}/readings?limit=12` — returns the newest stored observations for a road (up to `288`).
+- `backend/traffic_store.py` connects to the local Firebase Firestore emulator (`127.0.0.1:8085`, project `demo-stip`, configured in `firebase.json`) via `FIRESTORE_EMULATOR_HOST`.
 
-**Folder structure:**
+---
+
+## 4. Frontend (`frontend/`)
+
+- Built with React 19 and Vite 8 (`frontend/vite.config.js` proxies `/traffic-api` to `http://127.0.0.1:8000`).
+- **Detector trial (`DetectorTrial.jsx`):** Displays the Torino detector `2499` hourly validation chart, issue-hour slider, accuracy comparison, split coverage, and hourly data table.
+- **Road readings (`App.jsx`, `RoadReading.jsx`, `traffic.js`):** Allows looking up the latest stored five-minute window for a given road ID from the FastAPI/Firestore backend.
+
+---
+
+## 5. Repository Structure
+
+```text
+frontend/        React + Vite dashboard, Torino validation JSON, and frontend tests
+backend/         FastAPI server (main.py) and Firestore observation store (traffic_store.py)
+ml/              DuckDB UTD19 queries, offline Random Forest trainer, dashboard exporter, synthetic fixture
+tests/           Backend API and offline ML pipeline unit tests
+iot/             Placeholder for planned ESP32 firmware (.gitkeep)
+docs/            Team domain breakdown and progress summary
+firebase.json    Local Firestore emulator configuration
 ```
-/frontend    → React app
-/backend     → FastAPI server
-/ml          → Dataset, model training script, saved model files
-/iot         → ESP32 firmware (not started yet)
-/docs        → Project report, references
-```
-
-Added a proper `.gitignore` (excludes node_modules, Python cache, env secrets, most CSVs) and a full README describing the project, tech stack, and team roles.
 
 ---
 
-## 5. Backend (FastAPI) — Built and Working
+## 6. Implementation Status
 
-Located in `/backend/main.py`. Currently has:
-
-1. **`GET /`** — basic health check, confirms server is alive
-2. **`POST /traffic/readings` & `GET /roads/{road}/readings`** — stores and retrieves five-minute road sensor windows via the local Firestore emulator.
-
-**CORS** was configured (`CORSMiddleware`) to explicitly allow requests from our frontend's local address — without this, browsers block frontend-to-backend requests by default for security reasons.
-
-Run it with: `cd backend` → `uvicorn main:app --reload` → runs on `http://127.0.0.1:8000`
-Test it directly at: `http://127.0.0.1:8000/docs` (FastAPI's built-in interactive test page)
-
----
-
-## 6. Frontend (React + Vite) — Built and Connected
-
-Set up using Vite in `/frontend`. Displays the Torino UTD19 30-minute speed forecast validation dashboard and a road readings lookup connected to the FastAPI backend.
-
-Run it with: `cd frontend` → `npm run dev` → runs on `http://localhost:5173`
-
-**Confirmed working end-to-end**: clicking the button in the browser successfully triggers a real prediction from our trained model and displays it live.
-
----
-
-## 7. Current Status vs. Original Plan
-
-| Item | Status |
+| Capability | Status |
 |---|---|
-| Data validated | ✅ Done |
-| Baseline + ML model comparison | ✅ Done |
-| GitHub repo organized | ✅ Done |
-| Backend API serving predictions | ✅ Done |
-| Frontend connected to backend | ✅ Done (minimal test UI) |
-| Real input form (dropdowns, not hardcoded) | ⬜ Next |
-| Map integration (Leaflet/OpenStreetMap) | ⬜ Not started |
-| Emergency routing module | ⬜ Not started |
-| Admin dashboard / heatmaps | ⬜ Not started |
-| Database (PostgreSQL) | ⬜ Not started |
-| IoT sensors (ESP32) | ⬜ Not started |
-
-**Bottom line**: the core UTD19 offline speed-forecasting pipeline, validation dashboard, and local road-readings API are in place and tested. What's left is building out live model serving, routing, and hardware integration on top of this foundation.
+| DuckDB UTD19 profiling & Parquet export | Implemented |
+| Offline Random Forest 30-minute speed forecasting (Torino `2499`) | Implemented |
+| Torino validation replay dashboard (`DetectorTrial.jsx`) | Implemented |
+| FastAPI five-minute reading API + local Firestore emulator storage | Implemented (local emulator) |
+| Frontend road readings lookup (`RoadReading.jsx`) | Implemented (local emulator) |
+| Production Firestore deployment & authentication | Partially implemented (emulator only) |
+| Live ML model serving via FastAPI | Planned |
+| ESP32 firmware & vehicle detection sensors | Planned |
+| Real-time field traffic collection | Planned |
 
 ---
 
-## 8. How to Run Everything Locally (For Any Teammate)
+## 7. Next Phase Roadmap (Planned)
 
-1. Clone the repo: `git clone <repo-url>`
-2. Backend: `cd backend` → `pip install fastapi uvicorn joblib scikit-learn pandas` → `uvicorn main:app --reload`
-3. Frontend (separate terminal): `cd frontend` → `npm install` → `npm run dev`
-4. Open `http://localhost:5173` in your browser — both servers must be running at the same time
+1. **ESP32 integration & vehicle detection sensors:** Build firmware to count vehicles in aligned five-minute UTC windows.
+2. **Real-time data collection & FastAPI ingestion:** Stream authenticated readings from field devices to `POST /traffic/readings` and persist them in Firestore.
+3. **Live traffic forecasting:** Serve a trained speed-forecasting model from FastAPI using recent Firestore flow windows and surface live 30-minute forecasts in the web dashboard.
